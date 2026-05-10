@@ -1,0 +1,227 @@
+@model ConnectApp.Models.ViewModels.RegisterVM
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "إنشاء حساب جديد - ConnectApp";
+}
+
+<style>
+    /* 1. تصميم الخلفية العامة */
+    .auth-wrapper {
+        background: radial-gradient(circle at top right, #128c7e, #0b141a);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding: 20px;
+    }
+
+    /* 2. كارت التصميم الزجاجي */
+    .register-glass-card {
+        background: rgba(255, 255, 255, 0.07);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 24px;
+        padding: 2.5rem;
+        width: 100%;
+        max-width: 460px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        direction: rtl;
+        color: white;
+    }
+
+    /* 3. هوية الصفحة */
+    .brand-section {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .brand-icon-box {
+        width: 65px;
+        height: 65px;
+        background: #25d366;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 12px;
+        font-size: 1.8rem;
+        color: white;
+        box-shadow: 0 0 20px rgba(37, 211, 102, 0.3);
+    }
+
+    .brand-section h1 {
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    /* 4. تنسيق الحقول */
+    .custom-input-group {
+        position: relative;
+        width: 100%; /* تم التعديل ليكون مرنًا داخل الكارت */
+        margin-bottom: 1.2rem;
+    }
+
+    .form-control-dark {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 12px 45px 12px 15px;
+        color: white;
+        width: 100%;
+        transition: all 0.3s ease;
+    }
+
+        .form-control-dark:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #25d366;
+            box-shadow: 0 0 12px rgba(37, 211, 102, 0.2);
+            outline: none;
+        }
+
+    /* تنسيق خاص لحقل رفع الملفات */
+    input[type="file"].form-control-dark {
+        padding-top: 8px;
+    }
+
+    input[type="file"]::file-selector-button {
+        background: rgba(255, 255, 255, 0.15);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 4px 12px;
+        margin-left: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        input[type="file"]::file-selector-button:hover {
+            background: #25d366;
+        }
+
+    .input-icon {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: rgba(255, 255, 255, 0.5);
+        z-index: 5;
+    }
+
+    /* 5. زر التسجيل */
+    .btn-register {
+        background: #25d366;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 14px;
+        width: 100%;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+        .btn-register:hover {
+            background: #1da851;
+            transform: translateY(-2px);
+        }
+
+    /* 6. التذييل (Footer) */
+    .login-footer {
+        margin-top: 1.5rem;
+        text-align: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 1.2rem;
+    }
+
+    .login-link {
+        color: #25d366;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .field-validation-error {
+        color: #ff6b6b;
+        font-size: 0.8rem;
+        margin-top: 5px;
+        display: block;
+    }
+</style>
+
+<div class="auth-wrapper">
+    <div class="register-glass-card">
+
+        <div class="brand-section">
+            <div class="brand-icon-box">
+                <i class="fa-solid fa-user-plus"></i>
+            </div>
+            <h1>إنشاء حساب</h1>
+            <p class="text-white-50 mt-2">انضم إلى مجتمع ConnectApp</p>
+        </div>
+
+        @* مهم جداً: إضافة enctype="multipart/form-data" للسماح برفع الصور *@
+        <form asp-action="Register" asp-controller="Account" method="post" id="registerForm" enctype="multipart/form-data">
+
+            <div class="custom-input-group">
+                <i class="fa-regular fa-user input-icon"></i>
+                <input asp-for="FullName" class="form-control-dark" placeholder="الاسم الكامل" />
+                <span asp-validation-for="FullName"></span>
+            </div>
+
+            <div class="custom-input-group">
+                <i class="fa-regular fa-envelope input-icon"></i>
+                <input asp-for="Email" class="form-control-dark" placeholder="البريد الإلكتروني" />
+                <span asp-validation-for="Email"></span>
+            </div>
+
+            @* حقل رفع صورة الملف الشخصي *@
+            <div class="custom-input-group">
+                <i class="fa-regular fa-image input-icon"></i>
+                <input asp-for="ProfilePicture" type="file" class="form-control-dark" accept="image/*" />
+                <small class="text-white-50 d-block mt-1" style="font-size: 0.75rem;">اختياري: اختر صورة شخصية</small>
+                <span asp-validation-for="ProfilePicture"></span>
+            </div>
+
+            <div class="custom-input-group">
+                <i class="fa-solid fa-lock input-icon"></i>
+                <input asp-for="Password" type="password" class="form-control-dark" placeholder="كلمة المرور" />
+                <span asp-validation-for="Password"></span>
+            </div>
+
+            <div class="custom-input-group">
+                <i class="fa-solid fa-shield-check input-icon"></i>
+                <input asp-for="ConfirmPassword" type="password" class="form-control-dark" placeholder="تأكيد كلمة المرور" />
+                <span asp-validation-for="ConfirmPassword"></span>
+            </div>
+
+            <button type="submit" class="btn-register" id="regBtn">
+                إنشاء الحساب الآن
+            </button>
+        </form>
+
+        <div class="login-footer">
+            <p class="text-white-50 mb-0">
+                لديك حساب بالفعل؟
+                <a asp-action="Login" asp-controller="Account" class="login-link">سجل دخولك</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // تغيير حالة الزر عند الإرسال
+        document.getElementById('registerForm')?.addEventListener('submit', function () {
+            if ($(this).valid()) {
+                const btn = document.getElementById('regBtn');
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> جارٍ المعالجة...';
+            }
+        });
+    </script>
+}

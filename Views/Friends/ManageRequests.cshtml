@@ -1,0 +1,15 @@
+﻿@model IEnumerable<ConnectApp.Models.Friendship>
+    @*Hossam*@
+    <h2 class="text-right">طلبات الصداقة الواردة</h2>
+    <div class="list-group" dir="rtl">
+        @if(!Model.Any()) { <p class="text-center">لا توجد طلبات جديدة</p> }
+        @foreach (var f in Model) {
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+            <span>@f.Sender.FullName</span>
+            <form asp-action="AcceptRequestTask" method="post">
+                <input type="hidden" name="friendshipId" value="@f.FriendshipId" />
+                <button type="submit" class="btn btn-success">قبول الطلب</button>
+            </form>
+        </div>
+    }
+    </div>

@@ -1,0 +1,38 @@
+﻿@model IEnumerable<ConnectApp.Models.Friendship>
+    @*MOAZ*@
+    @{
+    Layout = "_Layout";
+    // نستقبل الـ ID من الـ ViewBag بدلاً من الـ inject
+    int myId = ViewBag.CurrentUserId ?? 0;
+    }
+    <h2 class="text-right">قائمة أصدقائي</h2>
+
+    <div class="list-group" dir="rtl">
+        @if (Model != null && Model.Any())
+    {
+        foreach (var f in Model)
+        {
+            // تحديد الصديق: إذا كنت أنا المرسل فالعرض للمستقبل، والعكس صحيح
+            var friend = (f.SenderId == myId) ? f.Receiver : f.Sender;
+
+            if (friend != null)
+            {
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+            <span>@friend.FullName</span>
+
+            <form asp-action="RemoveFriendTask" method="post" style="margin: 0;">
+                <input type="hidden" name="friendshipId" value="@f.FriendshipId" />
+                <button type="submit" class="btn btn-danger btn-sm"
+                        onclick="return confirm('هل أنت متأكد من حذف هذا الصديق؟')">
+                    حذف الصديق
+                </button>
+            </form>
+        </div>
+            }
+        }
+    }
+    else
+    {
+        <div class="alert alert-info text-center">لا يوجد أصدقاء في قائمتك حالياً.</div>
+    }
+    </div>
